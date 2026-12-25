@@ -1,0 +1,345 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at top, #174d3b, #061c19 70%);
+    font-family: 'Poppins', sans-serif;
+    color: white;
+}
+
+/* Background snow */
+
+.snow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(white 2px, transparent 3px),
+        radial-gradient(#ffffffaa 1px, transparent 2px);
+    background-size: 70px 70px, 110px 110px;
+    animation: snow 10s linear infinite;
+    opacity: 0.6;
+}
+
+@keyframes snow {
+    from {
+        background-position: 0 0, 0 0;
+    }
+    to {
+        background-position: 100px 600px, -100px 500px;
+    }
+}
+
+.stars {
+    position: fixed;
+    top: 10%;
+    width: 100%;
+    text-align: center;
+    color: #ffd977;
+    font-size: 24px;
+    animation: sparkle 2s infinite alternate;
+}
+
+@keyframes sparkle {
+    from { opacity: 0.3; }
+    to { opacity: 1; }
+}
+
+/* Main card */
+
+.card {
+    position: relative;
+    width: 420px;
+    max-width: 92%;
+    min-height: 650px;
+    padding: 45px 25px;
+    text-align: center;
+    border: 1px solid #d6b56d66;
+    border-radius: 25px;
+    background: linear-gradient(
+        145deg,
+        #ffffff12,
+        #ffffff05
+    );
+    backdrop-filter: blur(12px);
+    box-shadow:
+        0 0 50px #0008,
+        inset 0 0 30px #ffffff08;
+    z-index: 2;
+}
+
+.top-icon {
+    font-size: 35px;
+    color: #e7c777;
+    margin-bottom: 20px;
+}
+
+.small-title {
+    color: #d6b56d;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    line-height: 1.2;
+    color: #fff;
+}
+
+h1 span {
+    display: block;
+    color: #eacb80;
+}
+
+.description {
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 1.9;
+    margin: 20px auto;
+    max-width: 300px;
+    color: #ddd;
+}
+
+/* Gift */
+
+.gift-container {
+    height: 260px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#gift-open {
+    display: none;
+}
+
+.gift {
+    width: 170px;
+    height: 150px;
+    position: relative;
+    cursor: pointer;
+    margin-top: 80px;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+.gift-box {
+    position: absolute;
+    width: 170px;
+    height: 115px;
+    bottom: 0;
+    background: linear-gradient(135deg, #e52e42, #a90923);
+    border-radius: 5px 5px 12px 12px;
+    box-shadow: 0 15px 30px #0007;
+    overflow: hidden;
+}
+
+.vertical-ribbon {
+    position: absolute;
+    left: 65px;
+    width: 40px;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        #d7ae55,
+        #ffe8a4,
+        #c99c3d
+    );
+}
+
+.horizontal-ribbon {
+    position: absolute;
+    top: 35px;
+    width: 100%;
+    height: 22px;
+    background: #edcf79;
+}
+
+/* Lid */
+
+.gift-lid {
+    position: absolute;
+    top: 0;
+    left: -10px;
+    width: 190px;
+    height: 38px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #ff5263, #bd102c);
+    z-index: 3;
+    transition: transform 0.9s ease;
+}
+
+.ribbon-top {
+    position: absolute;
+    left: 75px;
+    width: 40px;
+    height: 100%;
+    background: #f3d68a;
+}
+
+.bow {
+    position: absolute;
+    top: -27px;
+    left: 72px;
+    width: 46px;
+    height: 32px;
+    border: 8px solid #eacb80;
+    border-radius: 50%;
+    transform: rotate(30deg);
+}
+
+.bow::after {
+    content: "";
+    position: absolute;
+    width: 46px;
+    height: 32px;
+    border: 8px solid #eacb80;
+    border-radius: 50%;
+    left: -8px;
+    top: -8px;
+    transform: rotate(90deg);
+}
+
+/* Secret message */
+
+.message {
+    position: absolute;
+    bottom: 100px;
+    left: 50%;
+    width: 280px;
+    padding: 25px 20px;
+    border: 1px solid #e9c879;
+    border-radius: 20px;
+    background: #fffaf0;
+    color: #9b1730;
+    opacity: 0;
+    transform: translateX(-50%) scale(0.4);
+    transition: all 0.8s ease;
+    z-index: 1;
+    box-shadow: 0 0 35px #eacb8077;
+}
+
+.heart {
+    font-size: 35px;
+    margin-bottom: 8px;
+}
+
+.message h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.message p {
+    font-size: 12px;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+.message span {
+    font-size: 11px;
+    color: #a57b31;
+}
+
+/* Open gift */
+
+#gift-open:checked + .gift {
+    animation: none;
+}
+
+#gift-open:checked + .gift .gift-lid {
+    transform: translateY(-130px) rotate(-25deg);
+}
+
+#gift-open:checked + .gift .message {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+    bottom: 210px;
+    z-index: 5;
+}
+
+/* Instructions */
+
+.instruction {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #eacb80;
+    animation: blink 1.5s infinite;
+    margin-top: 10px;
+}
+
+@keyframes blink {
+    50% { opacity: 0.4; }
+}
+
+/* Decorations */
+
+.decoration {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    font-size: 23px;
+    margin-top: 25px;
+}
+
+footer {
+    font-size: 10px;
+    color: #aaa;
+    margin-top: 30px;
+    letter-spacing: 1px;
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+    .card {
+        min-height: 620px;
+        padding: 35px 15px;
+    }
+
+    h1 {
+        font-size: 35px;
+    }
+
+    .description {
+        font-size: 12px;
+    }
+}
+/* Big Diamond Ring */
+
+.ring {
+    font-size: 50px;
+    margin: 15px auto;
+    animation: ringGlow 2s infinite alternate;
+    filter: drop-shadow(0 0 15px gold);
+}
+
+@keyframes ringGlow {
+    from {
+        transform: scale(1);
+        filter: drop-shadow(0 0 10px gold);
+    }
+
+    to {
+        transform: scale(1.25);
+        filter: drop-shadow(0 0 30px #ffd700);
+    }
+}

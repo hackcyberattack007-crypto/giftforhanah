@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Christmas Surprise ❤️</title>
+    <script>
+  window.va = window.va || function () {
+    (window.vaq = window.vaq || []).push(arguments);
+  };
+</script>
+
+<script defer src="/_vercel/insights/script.js"></script>
+
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #061b16, #154b36, #310d20);
+            font-family: Georgia, serif;
+            color: white;
+            text-align: center;
+            overflow-x: hidden;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            color: #ffdf91;
+            font-size: 38px;
+            text-shadow: 0 0 20px gold;
+            margin: 15px 0;
+        }
+
+        .subtitle {
+            color: #ffe2a5;
+            letter-spacing: 4px;
+            font-size: 12px;
+        }
+
+        .intro {
+            margin: 15px 0 25px;
+            color: #ffe9e9;
+        }
+
+        /* Snow */
+
+        .snow {
+            position: fixed;
+            top: -20px;
+            color: white;
+            pointer-events: none;
+            animation: snowfall linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes snowfall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
+        /* Gift */
+
+        .gift-area {
+            height: 190px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .gift {
+            width: 135px;
+            height: 105px;
+            background: #c51e39;
+            position: relative;
+            border-radius: 5px;
+            animation: float 2s infinite;
+            box-shadow: 0 15px 30px #0008;
+        }
+
+        .gift::before {
+            content: "";
+            position: absolute;
+            width: 22px;
+            height: 100%;
+            background: gold;
+            left: 56px;
+        }
+
+        .lid {
+            position: absolute;
+            width: 155px;
+            height: 28px;
+            background: #ed4050;
+            top: -22px;
+            left: -10px;
+            z-index: 2;
+            border-radius: 5px;
+            transition: 1s;
+        }
+
+        .lid::after {
+            content: "🎀";
+            position: absolute;
+            font-size: 40px;
+            left: 55px;
+            top: -33px;
+        }
+
+        .gift.open .lid {
+            transform: translateY(-100px) rotate(-25deg);
+            opacity: 0;
+        }
+
+        @keyframes float {
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        .tap {
+            color: #ffe09a;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: .4;
+            }
+        }
+
+        /* Ticket */
+
+        .ticket {
+            display: none;
+            background: linear-gradient(135deg, #fff0c8, #e6bd77);
+            color: #603b25;
+            border: 4px dashed #a47537;
+            border-radius: 15px;
+            padding: 28px 20px;
+            margin-top: 25px;
+            box-shadow: 0 0 35px #ffdf8c77;
+            animation: appear 1s ease;
+        }
+
+        .ticket.show {
+            display: block;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(50px) scale(.8);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .ticket h2 {
+            color: #a32343;
+            font-size: 28px;
+            margin: 12px 0;
+        }
+
+        .ticket p {
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .divider {
+            border-top: 2px dashed #a47537;
+            margin: 18px 0;
+        }
+
+        /* Flowers */
+
+        .flowers {
+            font-size: 42px;
+            margin: 10px;
+            animation: flowers 3s infinite;
+        }
+
+        @keyframes flowers {
+            50% {
+                transform: rotate(8deg) scale(1.1);
+            }
+        }
+
+        /* Big Ring */
+
+        .ring {
+            font-size: 100px;
+            margin: 15px;
+            display: inline-block;
+            filter: drop-shadow(0 0 18px gold);
+            animation: ring 2s infinite alternate;
+        }
+
+        @keyframes ring {
+            from {
+                transform: rotate(-10deg) scale(.9);
+            }
+
+            to {
+                transform: rotate(10deg) scale(1.12);
+            }
+        }
+
+        /* Buttons */
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            border: none;
+            padding: 14px 32px;
+            border-radius: 40px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        button:hover {
+            transform: scale(1.12);
+        }
+
+        .yes {
+            background: linear-gradient(135deg, #f4c75e, #fff1af);
+            color: #762139;
+            box-shadow: 0 0 20px gold;
+        }
+
+        .no {
+            background: #a51f3e;
+            color: white;
+            border: 1px solid pink;
+        }
+
+        /* Result */
+
+        .response {
+            display: none;
+            color: #ffe3a3;
+            font-size: 21px;
+            line-height: 1.8;
+            margin-top: 25px;
+            animation: appear 1s ease;
+        }
+
+        .response.show {
+            display: block;
+        }
+
+        .footer {
+            margin-top: 35px;
+            font-size: 13px;
+            color: #f5c8c8;
+        }
+
+        /* Mobile */
+
+        @media(max-width: 400px) {
+            h1 {
+                font-size: 31px;
+            }
+
+            .ticket {
+                padding: 20px 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <div class="subtitle">A SPECIAL CHRISTMAS SURPRISE</div>
+
+        <h1>Merry Christmas ❤️</h1>
+
+        <p class="intro">
+            ខ្ញុំគ្មានការពិតទេមានតែកាដូរ Digital សម្រាប់អ្នកប៉ុណ្ណោះ។ ខ្ញុំសង្ឃឹមថាអ្នកនឹងចូលចិត្តវា។ 🎄
+        </p>
+
+        <!-- GIFT BOX -->
+
+        <div class="gift-area" id="giftArea" onclick="openGift()">
+            <div class="gift" id="gift">
+                <div class="lid"></div>
+            </div>
+        </div>
+
+        <p class="tap" id="tap">
+            🎁 ចុចប្រអប់នេះដើម្បីទទួលបានកាដូរ 🎁
+        </p>
+
+        <!-- ROMANTIC TICKET -->
+
+        <div class="ticket" id="ticket">
+
+            <div class="flowers">🌹🌷💐🌷🌹</div>
+
+            <h2>រិករាយសម្រាប់ថ្ងៃ Christmas</h2>
+
+            <div class="divider"></div>
+
+            <p>
+                To my special person (Han Nah) ❤️
+                <br><br>
+                សូមអានសេចក្តីលំអិតខាងក្រោម <br>🎄</b>
+                កាដូរនេះគឺជាការបង្ហាញពីសេចក្តីស្រឡាញ់របស់ខ្ញុំចំពោះអ្នក។ ខ្ញុំសង្ឃឹមថាអ្នកនឹងទទួលបានវាដោយពេញចិត្ត។ 🎄
+                <br><br>
+                ទោះបីជាវាពុំមែនជាកាដូរពិតតែវាពិតជាមានតម្លៃ។🎄
+                <br><br>
+                កាដូរ Digital ជាកាដូរដែលល្អប្រសើរជាងកាដូរពិតព្រោះញុមព្យាយាមខ្លាំងណាស់ដើម្បីឲ្យ AI
+                បង្កើតវាឡើង។ដូច្នេះវាជាទឹកចិត្តរបស់ញុមមួយដែរដែលព្យាយាមរកនឹកបង្កើតវាឡើងក្នុងគោលបំណងបង្កើតនូវភាពសប្បាយរីករាយសម្រាប់អ្នក🎄
+                <br><br>
+                បើចង់បានអាពិតទៅទិញខ្លួនឯងទៅ🙂😂 ចាំពេលមានឱកាសល្អញុមទិញកាដូរឲ្យតែពេលនេះអត់ទាន់មានទេ
+                <br><br>
+                កុំភ្លេចឆ្លើយសំណួរហើយ screenshot ផ្ញើមកញុមផង🙂❤️
+            </p>
+
+            <div class="ring">💍</div>
+
+            <p>
+                <strong>Will you accept my love and be my girlfriend? ❤️</strong>
+            </p>
+
+            <div class="divider"></div>
+
+            <div class="buttons">
+
+                <button class="yes" onclick="choose('yes')">
+                    YES ❤️
+                </button>
+
+                <button class="no" onclick="choose('no')">
+                    NO 🥺
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- RESPONSE -->
+
+        <div class="response" id="response"></div>
+
+        <div class="footer">
+            Made with endless love ❤️
+            <br>
+            Christmas 2026 🎄
+        </div>
+
+    </div>
+
+    <script>
+
+        // Falling snow
+        for (let i = 0; i < 50; i++) {
+
+            let snow = document.createElement("div");
+
+            snow.className = "snow";
+            snow.innerHTML = "❄";
+
+            snow.style.left = Math.random() * 100 + "vw";
+            snow.style.fontSize = (10 + Math.random() * 15) + "px";
+            snow.style.animationDuration = (5 + Math.random() * 8) + "s";
+            snow.style.animationDelay = Math.random() * 8 + "s";
+
+            document.body.appendChild(snow);
+        }
+
+        // Open gift
+        function openGift() {
+
+            document.getElementById("gift").classList.add("open");
+
+            setTimeout(function () {
+
+                document.getElementById("giftArea").style.display = "none";
+
+                document.getElementById("tap").style.display = "none";
+
+                document.getElementById("ticket").classList.add("show");
+
+            }, 800);
+        }
+
+        // YES / NO response
+        function choose(answer) {
+
+            let message = "";
+
+            if (answer === "yes") {
+
+                message = "this is you reply: Yes, I agree with you ❤️    and this is my feeling : I am so happy to hear your message I love you so much and now I am your boyfriend.🥰🎄";
+
+            } else {
+
+                message = " this is you reply:  Sorry 🥺 I am not sure, But I still love you and onetime I will agree with you.🙂❤️and this is my feeling : Why you press NO button? I am so angry 😡😤";
+
+            }
+
+            const result = document.getElementById("response");
+
+            result.innerHTML = message + "<br><br>❤️ 🎄 💍";
+
+            result.classList.add("show");
+
+            document.getElementById("ticket").style.display = "none";
+
+            document.querySelectorAll("button").forEach(function (button) {
+                button.disabled = true;
+            });
+
+            createHearts();
+
+            // Optional: Connect this choice to your Messenger backend.
+            // A standalone HTML file cannot send Messenger messages directly.
+        }
+
+        // Floating hearts
+        function createHearts() {
+
+            for (let i = 0; i < 35; i++) {
+
+                let heart = document.createElement("div");
+
+                heart.innerHTML = "❤️";
+
+                heart.style.position = "fixed";
+                heart.style.left = Math.random() * 100 + "vw";
+                heart.style.bottom = "-30px";
+                heart.style.fontSize = "25px";
+                heart.style.zIndex = "10";
+                heart.style.transition = "transform 4s, opacity 4s";
+                heart.style.pointerEvents = "none";
+
+                document.body.appendChild(heart);
+
+                setTimeout(function () {
+
+                    heart.style.transform = "translateY(-100vh) rotate(360deg)";
+                    heart.style.opacity = "0";
+
+                }, 100);
+
+                setTimeout(function () {
+                    heart.remove();
+                }, 4200);
+            }
+        }
+
+
+
+    </script>
+
+</body>
+
+</html>
